@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BoxMap Inventory — Support</title>
+  <meta name="description" content="Print BoxMap QR labels, find a box, transfer your inventory, restore Pro or contact support.">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: #faf8f1;
+      --ink: #212527;
+      --blue: #185ba4;
+      --line: #d7d6cf;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #181b20; --ink: #f6f5ee; --blue: #92c5ff; --line: #45494e; }
+    }
+    body {
+      max-width: 41rem;
+      margin: 0 auto;
+      padding: 1rem clamp(1rem, 5vw, 2rem) 4rem;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1.0625rem/1.6 system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+    header, nav { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; }
+    header { justify-content: space-between; padding-bottom: .75rem; border-bottom: 1px solid var(--line); }
+    nav { font-size: 1rem; }
+    a { color: var(--blue); text-underline-offset: .2em; }
+    nav a { padding-block: .625rem; }
+    [aria-current] { color: inherit; font-weight: 650; text-decoration: none; }
+    a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+    h1, h2 { line-height: 1.2; text-wrap: balance; }
+    h1 { font-size: clamp(2rem, 6vw, 2.75rem); margin: 1.1em 0 .45em; letter-spacing: -.03em; }
+    h2 { font-size: 1.35rem; margin: 1.75em 0 .45em; scroll-margin-top: 1rem; }
+    p, ul, ol { margin: 0 0 .9rem; }
+    ul, ol { padding-left: 1.45em; }
+    li + li { margin-top: .5em; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>BoxMap Inventory</strong>
+    <nav aria-label="BoxMap">
+      <a href="./">Privacy</a>
+      <a href="support.html" aria-current="page">Support</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Support</h1>
+    <p>For help with BoxMap Inventory, email <a href="mailto:starduck007@proton.me">starduck007@proton.me</a>. Include your device model, software version, what you tried and any error message. Please leave out private photos, addresses, backup files and payment details.</p>
+
+    <h2>How do I print my first label?</h2>
+    <ol>
+      <li>Create a place, such as “Home,” then tap <strong>Add Box</strong>.</li>
+      <li>Open the saved box, add your items and tap <strong>Print Label</strong>.</li>
+      <li>Choose a printer or save the PDF to print later.</li>
+    </ol>
+    <p>To print a full sheet, open <strong>Settings → Labels &amp; Export</strong>, choose <strong>Standard</strong> and tap <strong>Print Labels</strong>.</p>
+
+    <h2>Why won’t a label open?</h2>
+    <p>Tap <strong>Scan Label</strong> in BoxMap. If camera access is off or the code is hard to read, enter the printed box number and tap <strong>Open</strong>. If several boxes match, choose the one in the right place.</p>
+    <p>A QR code identifies a box already in your inventory. On a new device, transfer your inventory first. Recreating a box with the same name gives it a new code.</p>
+
+    <h2>How do I move my inventory to a new device?</h2>
+    <p>With Pro, open <strong>Settings → Backup &amp; Data</strong> on the original device. Choose <strong>Export backup</strong> and save the file somewhere you can access on both devices. On the new device, open the same menu, choose <strong>Restore backup</strong> and select that file. Check your boxes and photos before erasing the old device.</p>
+
+    <h2>Why does iCloud say “No backup yet”?</h2>
+    <p><strong>Automatic iCloud Backup</strong> keeps records in sync. <strong>Restore from iCloud</strong> looks for a separate manual backup. To make one, sign in to iCloud on the device with your inventory and tap <strong>Back Up Now</strong> in <strong>Settings → Backup &amp; Data</strong>. Wait for confirmation, then restore on the other device using the same iCloud account. Restoring adds missing entries and preserves existing ones.</p>
+
+    <h2>How do I restore BoxMap Pro?</h2>
+    <p>Use the same Apple Account you used for the purchase. Open <strong>Settings → Plan &amp; Limits</strong> in BoxMap and tap <strong>Restore Purchase</strong>. This unlocks Pro features. To recover inventory, use <strong>Backup &amp; Data</strong>.</p>
+
+    <h2>How do I remove saved data?</h2>
+    <p>Open <strong>Settings → Backup &amp; Data</strong> and review the deletion options. Check <a href="./#deletion">which copies each option removes</a> before you confirm. Files you previously exported must be removed separately.</p>
+  </main>
+</body>
+</html>
