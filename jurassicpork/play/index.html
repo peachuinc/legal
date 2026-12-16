@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#21120d">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>Play a Jurassic Pork challenge</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; min-height: 100svh; display: grid; place-items: center;
+      background: radial-gradient(ellipse at 50% 20%, #475c23, #182013 82%);
+      color: #fff7e3; padding: 1.25rem; font: 1.05rem/1.5 ui-rounded, system-ui, sans-serif }
+    main { text-align: center; padding: clamp(1.25rem, 6vw, 3rem); max-width: 29rem;
+      background: linear-gradient(155deg, #613721, #21120d); border-radius: 2rem;
+      border-top: 2px solid #ffbf62; box-shadow: 0 .45rem #180d07, 0 1.5rem 3rem #141a0c }
+    h1 { margin: 0; font-size: clamp(2.2rem, 9vw, 4rem); line-height: .96;
+      font-weight: 1000; letter-spacing: -.05em; text-transform: uppercase; text-shadow: 0 .07em #21120d }
+    h1 span { color: #c9f768 }
+    h2 { margin: 1.75rem 0 0 }
+    p { margin: .25rem auto 1.25rem }
+    a { color: #ffcd84; text-underline-offset: .2em; font-weight: 700 }
+    #open { display: block; margin: 0 auto 1.25rem; padding: .8rem 1.2rem; text-decoration: none;
+      color: #19200d; background: linear-gradient(#c9f768,#8ed83c); border-radius: 1rem; box-shadow: 0 3px #456d18 }
+    small { display: block; margin-top: 1rem; color: #e8cfac }
+    footer { margin-top: 1.5rem; font-size: .9rem }
+    [hidden] { display: none !important }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Jurassic<br><span>Pork</span></h1>
+    <h2 id="map">Defend the corn!</h2>
+    <p id="rules">Enable JavaScript to open this challenge.</p>
+    <a id="open" hidden>Open in app</a>
+    <a href="https://apps.apple.com/app/id6847398863">View on the App Store</a>
+    <small id="hint" hidden>After installing, return here and choose <strong>Open in app</strong> to load this map and difficulty.</small>
+    <footer><a href="../support.html">Support</a> · <a href="../">Privacy policy</a></footer>
+  </main>
+  <script>
+    const maps = new Map([["mesa", "Sunset Mesa"], ["falls", "Fern Falls"],
+      ["bay", "Bacon Bay"], ["peak", "Tusk Peak"], ["isle", "Ember Isle"],
+      ["rapids", "Raptor Rapids"], ["fjord", "Frostbite Fjord"], ["caldera", "Caldera Crossing"]]);
+    const modes = new Map([["finite", "Waves"], ["endless", "Endless"]]);
+    const difficulties = new Map([["easy", "Easy"], ["standard", "Standard"], ["hard", "Hard"]]);
+    const params = new URLSearchParams(location.search);
+    const map = params.get("map");
+    const mode = params.get("mode");
+    const difficulty = params.get("difficulty");
+    if (maps.has(map) && modes.has(mode) && difficulties.has(difficulty) &&
+        [...params].length === 3 && !location.hash) {
+      document.querySelector("#map").textContent = maps.get(map);
+      document.querySelector("#rules").textContent = difficulties.get(difficulty) + " · " + modes.get(mode);
+      const link = document.querySelector("#open");
+      link.href = "jurassicpork://play?" + new URLSearchParams({map, mode, difficulty});
+      link.hidden = false;
+      document.querySelector("#hint").hidden = false;
+    } else {
+      document.querySelector("#rules").textContent = "This challenge link is invalid. Ask the sender for a new one.";
+    }
+  </script>
+</body>
+</html>
